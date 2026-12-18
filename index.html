@@ -68,7 +68,20 @@
     table.comp tr.active-cat td:first-child { background:#d8e9fa; color:var(--brand); }
     .hint-warn { font-size:.8rem; color:var(--warn); margin-top:8px; }
   </style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#009944">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shop Express">
 </head>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+  </script>
+  
 <body>
   <div class="wrap">
     <header>
