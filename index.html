@@ -241,16 +241,23 @@
       const add = getAdicional(catId, e4, g4, h4);
       let base = 5;
 
-      if(["AUTOS_MOTOS","AUTOS_MOTOS_EXENTO","MARITIMO_PIEZAS","MARITIMO_PIEZAS_EXENTO"].includes(catId)){
+      if(["AUTOS_MOTOS","AUTOS_MOTOS_EXENTO"].includes(catId)){
+        base = (p * 0.12) + 5;
+      } else if(["MARITIMO_PIEZAS","MARITIMO_PIEZAS_EXENTO"].includes(catId)){
         base = 5 + p * 0.12;
-      } else if(["ARTICULO_MENOR_25","ARTICULO_MENOR_25_EXENTO"].includes(catId)){
-        base = 2.50;
       } else if(["CALZADOS","CALZADOS_EXENTO"].includes(catId)){
-        base = (p <= 50) ? 5 : 5 + p * 0.07;
+        base = (p <= 50) ? 5 : (p * 0.07) + 5;
       } else if(["CELULARES","CELULARES_EXENTO"].includes(catId)){
         base = (p <= 50) ? 5 : (p * 0.10) + 5;
+      } else if(catId === "ARTICULO_MENOR_25"){
+        base = ((p <= 99.99) ? 5 : (p * 0.05) + 5) / 2;
+      } else if(catId === "ARTICULO_MENOR_25_EXENTO"){
+        base = 2.50;
+      } else if(catId === "ARTICULO_EXENTO"){
+        base = (p <= 99.99) ? 5 : (p * 0.05) + 5;
       } else {
-        base = (p <= 50) ? 5 : 5 + p * 0.07;
+        // CUALQUIER_ARTICULO y MARITIMO
+        base = (p <= 99.99) ? 5 : (p * 0.05) + 5;
       }
       base += add;
 
@@ -261,7 +268,6 @@
       }
       return +base.toFixed(2);
     }
-
     function rateAereo(lbs){
       if(lbs <= 10) return 3.00;
       if(lbs <= 25) return 2.75;
