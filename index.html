@@ -4,30 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop Express — Calculadora de Compras</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#009944" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Shop Express" />
   <style>
     :root {
       --bg: #f4f6f9; --card: #ffffff; --ink: #16202a; --muted: #5c6b7a;
-      --line: #dce3ec; --brand: #0f4c81; --brand-2: #1976d2; --accent: #0d9488;
-      --warn: #b45309; --soft: #eef4fa; --radius: 14px;
-      --shadow: 0 8px 24px rgba(15,35,58,0.06);
+      --line: #dce3ec; --brand: #009944; --brand-2: #8c4a32; --accent: #e0b27a;
+      --dark: #080808; --warn: #b45309; --soft: #eef7f1; --radius: 14px;
+      --shadow: 0 8px 24px rgba(8,8,8,0.08);
     }
     * { box-sizing: border-box; }
     body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
     .wrap { max-width:1240px; margin:0 auto; padding:20px 16px 48px; }
     header {
-      background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff;
+      background:linear-gradient(135deg,var(--dark),var(--brand-2) 60%,var(--brand)); color:#fff;
       padding:22px 24px; border-radius:var(--radius); box-shadow:var(--shadow);
       display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;
     }
     header h1 { margin:0 0 4px; font-size:1.45rem; }
-    header p { margin:0; opacity:.9; font-size:.92rem; }
-    .seg-group { display:inline-flex; background:rgba(255,255,255,.16); padding:4px; border-radius:10px; border:1px solid rgba(255,255,255,.25); }
+    header p { margin:0; opacity:.92; font-size:.92rem; }
+    .seg-group { display:inline-flex; background:rgba(8,8,8,.35); padding:4px; border-radius:10px; border:1px solid rgba(224,178,122,.45); }
     .seg-btn { border:none; background:transparent; color:#fff; padding:8px 14px; border-radius:7px; font-weight:600; font-size:.88rem; cursor:pointer; }
-    .seg-btn.active { background:#fff; color:var(--brand); box-shadow:0 2px 8px rgba(0,0,0,.12); }
+    .seg-btn.active { background:var(--accent); color:var(--dark); box-shadow:0 2px 8px rgba(0,0,0,.18); }
     .grid { display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:start; }
     @media(max-width:960px){ .grid{ grid-template-columns:1fr; } }
     .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); margin-bottom:18px; }
-    .card h2 { margin:0 0 14px; font-size:1.08rem; color:var(--brand); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .card h2 { margin:0 0 14px; font-size:1.08rem; color:var(--dark); display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .sub-note { font-size:.82rem; color:var(--muted); margin-top:-8px; margin-bottom:14px; }
     .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .form-grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
@@ -35,17 +42,17 @@
     .field.full { grid-column:1/-1; }
     label { font-size:.84rem; font-weight:600; color:#2b3a4a; }
     input[type=number], select { width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:9px; font-size:.95rem; background:#fff; color:var(--ink); }
-    input:focus, select:focus { outline:2px solid rgba(25,118,210,.25); border-color:var(--brand-2); }
-    .vol-box { background:var(--soft); border:1px dashed #9ec0e0; border-radius:10px; padding:12px; margin-top:12px; }
-    .vol-summary { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:.86rem; color:#243b53; }
+    input:focus, select:focus { outline:2px solid rgba(0,153,68,.28); border-color:var(--brand); }
+    .vol-box { background:var(--soft); border:1px dashed #8cc8a6; border-radius:10px; padding:12px; margin-top:12px; }
+    .vol-summary { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:.86rem; color:#1e3628; }
     .kpi-hero {
-      background:linear-gradient(135deg,#f0f9ff,#e6f4f1); border:1px solid #b8dcd6; border-radius:12px;
+      background:linear-gradient(135deg,#080808,#1f1511); color:#fff; border:1px solid var(--accent); border-radius:12px;
       padding:16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
     }
-    .kpi-hero .label { font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700; }
-    .kpi-hero .big { font-size:2rem; font-weight:800; color:var(--brand); }
+    .kpi-hero .label { font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); font-weight:700; }
+    .kpi-hero .big { font-size:2rem; font-weight:800; color:#fff; }
     .kpi-hero .abono { text-align:right; }
-    .kpi-hero .abono strong { display:block; font-size:1.35rem; color:var(--accent); }
+    .kpi-hero .abono strong { display:block; font-size:1.35rem; color:#4ade80; }
     .breakdown { width:100%; border-collapse:collapse; font-size:.92rem; }
     .breakdown tr { border-bottom:1px solid #edf1f6; }
     .breakdown td { padding:8px 4px; }
@@ -54,7 +61,7 @@
     .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:.75rem; font-weight:700; background:var(--soft); color:var(--brand); }
     .btn { border:none; border-radius:9px; padding:10px 14px; font-weight:600; font-size:.9rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
     .btn-primary { background:var(--brand); color:#fff; }
-    .btn-primary:hover { background:#0b3b64; }
+    .btn-primary:hover { background:#007a36; }
     .btn-outline { background:#fff; color:var(--ink); border:1px solid var(--line); }
     .btn-outline:hover { background:var(--soft); }
     .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
@@ -64,24 +71,11 @@
     table.comp th, table.comp td { padding:8px 10px; border-bottom:1px solid #edf1f6; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
     table.comp th:first-child, table.comp td:first-child { text-align:left; position:sticky; left:0; background:#fff; font-weight:600; }
     table.comp th { background:#f1f5f9; color:#1e293b; font-weight:700; }
-    table.comp tr.active-cat td { background:#e8f2fc; }
-    table.comp tr.active-cat td:first-child { background:#d8e9fa; color:var(--brand); }
+    table.comp tr.active-cat td { background:#e7f6ed; }
+    table.comp tr.active-cat td:first-child { background:#d2efe0; color:var(--brand); }
     .hint-warn { font-size:.8rem; color:var(--warn); margin-top:8px; }
   </style>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#009944">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Shop Express">
 </head>
-  <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js");
-    });
-  }
-  </script>
-  
 <body>
   <div class="wrap">
     <header>
@@ -184,7 +178,7 @@
           <textarea class="wa-box" id="waOutput" readonly></textarea>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="copiarWhatsApp()">Copiar resumen para WhatsApp</button>
-            <span id="copyStatus" style="font-size:.85rem;color:var(--accent);font-weight:600;align-self:center;"></span>
+            <span id="copyStatus" style="font-size:.85rem;color:var(--brand);font-weight:600;align-self:center;"></span>
           </div>
         </section>
       </div>
@@ -252,11 +246,11 @@
       } else if(["ARTICULO_MENOR_25","ARTICULO_MENOR_25_EXENTO"].includes(catId)){
         base = 2.50;
       } else if(["CALZADOS","CALZADOS_EXENTO"].includes(catId)){
-        base = 5 + p * 0.07;
+        base = (p <= 50) ? 5 : 5 + p * 0.07;
       } else if(["CELULARES","CELULARES_EXENTO"].includes(catId)){
         base = 5 + p * 0.10;
       } else {
-        base = (p <= 99.99) ? 5 : 5 + p * 0.05;
+        base = (p <= 50) ? 5 : 5 + p * 0.07;
       }
       base += add;
 
@@ -282,13 +276,11 @@
       return +(lbs * rate).toFixed(2);
     }
 
-    // Fórmula exacta del Abono Mínimo de la hoja
     function calcularAbono(total){
       if(total <= 0) return 0;
       let pct = 0.60;
       if(total > 200) pct = 0.75;
       else if(total > 100) pct = 0.65;
-      // 1–100 → 60%
       return Math.round(total * pct);
     }
 
@@ -382,14 +374,26 @@ Transporte: ${fmt(r.transporte)}
       document.getElementById("addG4").value = "0";
       document.getElementById("addH4").value = "0";
       document.getElementById("categoria").value = "CUALQUIER_ARTICULO";
-   setPerfil("REGULAR");
+      recalcular();
     }
 
     function copiarWhatsApp(){
-      navigator.clipboard.writeText(document.getElementById("waOutput").value).then(()=>{
-        const st = document.getElementById("copyStatus");
-        st.textContent = "¡Copiado!";
-        setTimeout(()=> st.textContent = "", 2000);
+      const txt = document.getElementById("waOutput");
+      const status = document.getElementById("copyStatus");
+      navigator.clipboard?.writeText(txt.value).then(() => {
+        status.textContent = "Copiado";
+        setTimeout(() => { status.textContent = ""; }, 2000);
+      }).catch(() => {
+        txt.select();
+        document.execCommand("copy");
+        status.textContent = "Copiado";
+        setTimeout(() => { status.textContent = ""; }, 2000);
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
 
